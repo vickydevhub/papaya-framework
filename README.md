@@ -1,46 +1,55 @@
-# Papaya Framework
+# Papaya
 
-## Overview
+A lightweight, project-focused PHP MVC framework built from scratch.
 
-Papaya is a lightweight, project-specific PHP MVC framework designed specifically for our application.
+Papaya is designed specifically for our application and aims to provide a clean, understandable, and maintainable foundation without unnecessary complexity.
 
-The goal is not to build a general-purpose framework for public use, but to create a clean, maintainable, and high-performance foundation tailored to our project's needs.
+---
 
-Papaya emphasizes simplicity, clarity, and long-term maintainability while avoiding unnecessary complexity and external dependencies.
+# Vision
+
+Papaya follows a simple philosophy:
+
+* Build only what the project actually needs.
+* Keep the architecture easy to understand.
+* Prefer simplicity over excessive abstraction.
+* Add features incrementally as requirements grow.
+
+The framework is not intended to compete with large general-purpose frameworks. Instead, it serves as a tailored foundation for long-term application development.
 
 ---
 
 # Core Principles
 
-### Simplicity First
+### Simplicity
 
-Every component should be easy to understand, debug, and extend.
+Every component should be straightforward to understand and maintain.
 
-### Performance Focused
+### Performance
 
-Only include features that provide real value to the project.
+Avoid unnecessary layers and dependencies.
 
-### Maintainable Architecture
+### Modularity
 
-Keep responsibilities clearly separated and organized.
+Each system should have a single responsibility and be easily extendable.
 
-### Modern PHP
+### Developer Experience
 
-Follow modern PHP practices and standards wherever practical.
-
-### Project-Oriented Design
-
-Build exactly what the project needs instead of solving every possible use case.
+Provide a pleasant development workflow through clean architecture and helpful console tools.
 
 ---
 
 # Architecture
 
-Papaya follows an MVC-based architecture.
+Papaya follows a traditional MVC architecture.
 
-### Request Lifecycle
+## Request Lifecycle
 
 Client Request
+
+↓
+
+Bootstrap
 
 ↓
 
@@ -48,11 +57,11 @@ Application Kernel
 
 ↓
 
-Routing
+Router
 
 ↓
 
-Middleware
+Dependency Container
 
 ↓
 
@@ -60,11 +69,7 @@ Controller
 
 ↓
 
-Service Layer
-
-↓
-
-Data Layer
+View / Database Layer
 
 ↓
 
@@ -78,82 +83,164 @@ Client
 
 # Project Structure
 
-### App
+## app/
 
-Contains all business logic and application-specific code.
+Contains all application-specific code.
 
 * Controllers
 * Services
-* Repositories
 * Models
+* Repositories
 * Middleware
 * Views
 
-### Core
+---
 
-Contains the framework engine itself.
+## core/
 
-* Application Kernel
+Contains the framework engine.
+
+* Application
 * HTTP Layer
 * Routing
 * Dependency Injection
-* Middleware Pipeline
-* Exception Handling
-
-### Database
-
-Contains database-related resources.
-
-* Migrations
-* Seeders
-
-### Routes
-
-Application route definitions.
-
-### Config
-
-Application configuration files.
-
-### Storage
-
-Logs, cache, uploads, and generated files.
-
-### Tests
-
-Automated test suite.
-
-### Public
-
-Public entry point and web-accessible assets.
+* Configuration
+* Environment Loader
+* Database Layer
+* Console
+* View Engine
 
 ---
 
-# Current Progress
+## config/
 
-## Completed
+Application configuration files.
 
-### Foundation
+---
 
-The framework bootstrap process has been established.
+## database/
 
-### HTTP Layer
+Database-related resources.
 
-Basic request and response handling is operational.
+* Migrations
 
-### Routing
+---
 
-Route registration, dispatching, and not-found handling are functional.
+## routes/
+
+Application route definitions.
+
+---
+
+## bootstrap/
+
+Framework initialization.
+
+---
+
+## public/
+
+Public entry point.
+
+---
+
+## storage/
+
+Generated runtime files.
+
+---
+
+## tests/
+
+Future automated test suite.
+
+---
+
+# Current Features
+
+## Foundation
+
+* Framework bootstrap
+* Application kernel
+* Request handling
+* Response handling
+
+---
+
+## Routing
+
+* Route registration
+* Route dispatching
+* Controller routing
+* 404 handling
+
+---
+
+## Controllers
+
+* MVC controller structure
+* Automatic controller resolution
+* Constructor dependency injection
+
+---
+
+## Views
+
+* PHP-based view rendering
+* Simple view helper
+* Clean separation between logic and presentation
+
+---
+
+## Configuration
+
+* Configuration management
+* Environment variable loading
+* Centralized application settings
+
+---
+
+## Database
+
+* PDO connection manager
+* Shared database connection
+* Migration tracking
+* Schema builder
+* Lightweight query builder
+
+---
+
+## Console
+
+Papaya includes a lightweight command-line interface for developer tasks.
+
+Current tooling includes:
+
+* Migration generation
+* Controller generation
+* Migration execution
+
+---
+
+# Database Layer
+
+The database component currently provides the essential CRUD operations required for application development.
+
+Supported operations:
+
+* Retrieve records
+* Retrieve a single record
+* Insert data
+* Update data
+* Delete data
+
+The goal is to remain lightweight without introducing the complexity of a full ORM.
 
 ---
 
 # Current Framework Flow
 
 Client Request
-
-↓
-
-Bootstrap
 
 ↓
 
@@ -165,113 +252,110 @@ Router
 
 ↓
 
+Container
+
+↓
+
+Controller
+
+↓
+
+View / Database
+
+↓
+
 Response
 
 ---
 
-# Development Roadmap
+# Command Line Tools
 
-## Phase 4
+Papaya provides a dedicated console for development tasks.
 
-Controllers
+Current capabilities include:
 
-Introduce controller-based request handling and MVC flow.
+* Framework console
+* Controller generation
+* Migration generation
+* Migration execution
 
----
-
-## Phase 5
-
-Dependency Injection
-
-Build the service container and automatic dependency resolution.
+Additional commands will be added as the project evolves.
 
 ---
 
-## Phase 6
+# Current Development Status
 
-Views
+## Completed
 
-Introduce the view layer and template rendering.
-
----
-
-## Phase 7
-
-Middleware
-
-Add request filtering, authentication checks, and processing pipelines.
-
----
-
-## Phase 8
-
-Database Layer
-
-Build the database abstraction and query system.
-
----
-
-## Phase 9
-
-Authentication
-
-Implement session-based authentication and user management.
-
----
-
-## Phase 10
-
-Validation
-
-Add request validation and error handling.
-
----
-
-## Phase 11
-
-Console Tools
-
-Create project management and code generation commands.
-
----
-
-## Phase 12
-
-Testing Infrastructure
-
-Establish automated testing using Pest.
-
----
-
-# Long-Term Goals
-
-Papaya aims to provide:
-
-* Clean MVC Architecture
-* Flexible Routing
+* Bootstrap System
+* HTTP Layer
+* Routing Engine
+* Controller System
 * Dependency Injection
-* Middleware Support
-* View Rendering
-* Database Abstraction
-* Authentication
-* Validation
-* Console Tooling
-* Automated Testing
+* View Engine
+* Configuration System
+* Environment Loader
+* Database Connection
+* Console Application
+* Migration Generator
+* Migration Runner
+* Schema Builder
+* Query Builder (Basic CRUD)
 
-while remaining lightweight, understandable, and tailored specifically for the project's requirements.
+---
+
+# Next Milestone
+
+## Validation Layer
+
+The next phase of development focuses on request validation.
+
+This will provide a simple and reusable mechanism for validating incoming data before it reaches the business logic layer.
+
+It will become the foundation for:
+
+* Authentication
+* Registration
+* Form Processing
+* CRUD Operations
+
+---
+
+# Future Roadmap
+
+The following components are planned as the project grows:
+
+* Validation
+* Session Management
+* Authentication
+* Middleware Pipeline
+* Seeder System
+* Model Layer
+* Additional Console Commands
+* Testing Infrastructure
+
+New features will only be introduced when they provide practical value to the project.
+
+---
+
+# Design Philosophy
+
+Papaya is intended to remain small enough that a developer can understand the entire framework without needing extensive documentation.
+
+Rather than becoming a collection of abstractions, it should remain a clear and predictable foundation that serves the application it was built for.
 
 ---
 
 # Status
 
-Current Version: Early Development
+Project: Papaya
 
-Completed Milestones:
+Architecture: MVC
 
-* Foundation
-* HTTP Layer
-* Routing
+Development Stage: Active
 
-Next Milestone:
+Current Milestone:
+Lightweight MVC framework with routing, controllers, dependency injection, views, configuration management, database abstraction, migrations, console tooling, and basic CRUD capabilities.
 
-* Controllers and MVC Request Flow
+Next Focus:
+Validation and application-level features.
